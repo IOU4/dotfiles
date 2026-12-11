@@ -32,18 +32,18 @@
     },
     "pulseaudio": {
         "reverse-scrolling": 1,
-        "format": "󰎈 {volume}%",
+        "format": "󰎈 {volume}",
         "format-muted": " muted"
     },
     "backlight": {
-        "format": "  {percent}%",
+        "format": "  {percent}",
         "on-scroll-up": "sudo light -U 5",
         "on-scroll-down": "sudo light -A 5"
     },
     "battery": {
-        "format": "  {capacity}%",
-        "format-charging": "  {capacity}%",
-        "format-plugged": " {capacity}%",
+        "format": "  {capacity}",
+        "format-charging": "  {capacity}",
+        "format-plugged": " {capacity}",
         "format-alt": "  {time}"
     },
     "tray": {

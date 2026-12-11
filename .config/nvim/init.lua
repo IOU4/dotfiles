@@ -24,7 +24,7 @@ vim.pack.add({
 require("nvim-autopairs").setup({}) 
 require("dbee").setup({})
 require("quicker").setup({})
-require("fidget").setup({ progresss = { display = { render_limit = 1 }}})
+require("fidget").setup({ progress = { display = { render_limit = 1 }}})
 require('render-markdown').setup({
   sign = { enabled = false },
   heading = { 

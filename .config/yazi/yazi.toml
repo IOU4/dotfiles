@@ -1,0 +1,13 @@
+[opener]
+detached_edit = [
+  { run = 'foot nvim -- %s', orphan = true, desc = "Neovim in a new Foot window" },
+]
+detached_open = [
+  { run = 'xdg-open %s1', orphan = true, desc = "Open with default app" },
+]
+
+[open]
+rules = [
+  { mime = "text/*", use = "detached_edit" },
+  { url = "*", use = "detached_open" },
+]

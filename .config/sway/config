@@ -10,7 +10,7 @@ set $left h
 set $down j
 set $up k
 set $right l
-set $term foot # alacritty
+set $term foot
 set $browser firefox
 set $explorer "foot -e yazi"
 set $menu wofi
@@ -28,7 +28,7 @@ set $ws7 "7"
 set $ws8 "8"
 set $ws9 "9"
 
-output * bg $HOME/Pictures/walls/background fill
+output * bg $HOME/pictures/walls/background fill
 output * mode 2256x1504@60Hz scale 1.4
 
 exec swayidle -w \
@@ -140,7 +140,7 @@ bindsym $mod+Return exec $term
 bindsym $mod+Shift+Return exec $menu
 bindsym $mod+e exec $explorer
 bindsym $mod+m exec ~/.config/sway/emoji-picker.sh
-bindsym $mod+Shift+s exec grim -g "$(slurp)" - | tee ~/Pictures/"screenshot_$(date +%Y-%m-%d_%H:%M:%S).png" | wl-copy --type image/png
+bindsym $mod+Shift+s exec grim -g "$(slurp)" - | tee ~/pictures/"screenshot_$(date +%Y-%m-%d_%H:%M:%S).png" | wl-copy --type image/png
 bindsym $mod+Shift+t exec text=$(grim -g "$(slurp)" - | tesseract stdin stdout) && wl-copy -- "$text" && notify-send "Copied text" "$text"
 bindsym $mod+v exec cliphist list | wofi -d | cliphist decode | wl-copy
 

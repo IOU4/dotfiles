@@ -319,7 +319,9 @@ local function ass_border(color, left, top_y, width, height, osd_height)
         .. rect(0, t, t, h - t) .. rect(w - t, t, w, h - t)
 end
 
+local chat_hidden = false
 local function render(s, now)
+    if chat_hidden then return end
     local rows = s.rows
     local t = s.live and now or mp.get_property_number('time-pos')
     local w, h = mp.get_osd_size()
@@ -463,6 +465,19 @@ local function start()
         tick(s)
     end)
 end
+
+mp.add_key_binding('Ctrl+j', 'toggle-chat', function()
+    chat_hidden = not chat_hidden
+    if not session then return end
+
+    if chat_hidden then
+        clear_bitmap(session)
+        overlay:remove()
+        overlay.data = ''
+    else
+        render(session, mp.get_time())
+    end
+end)
 
 mp.register_event('file-loaded', start)
 mp.register_event('end-file', stop)

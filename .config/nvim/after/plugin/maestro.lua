@@ -1,5 +1,4 @@
 Map('n', '<leader>pm', ":cd ~/maestro<CR>")
-Map('n', '<leader>pn', ":cd ~/.config/nvim<CR>")
 Map('n', '<leader>ps', ":cd ~/maestro/shared<CR>")
 Map('n', '<leader>pb', ":cd ~/maestro/br<CR>")
 Map('n', '<leader>pbr', ":cd ~/maestro/br<CR>")
@@ -70,14 +69,26 @@ local config = {
     end)(),
   },
 }
-if project:match("batch") then
-  config.on_attach = function(client, bufnr)
-  local jdtls = require("jdtls")
-  jdtls.setup_dap({ hotcodereplace = "auto" })
-  require("jdtls.dap").setup_dap_main_class_configs({
-    config_overrides = { args = "UPDATE_RAD" },
-  })
+config.on_attach = function()
+  require("jdtls").setup_dap({ hotcodereplace = "auto" })
+end
+
+local dap = require("dap")
+local batch_root = vim.fs.joinpath(home, "maestro", "batch")
+dap.listeners.on_config["maestro-java-launch"] = function(launch)
+  if launch.type ~= "java" or launch.request ~= "launch" or launch.console ~= "integratedTerminal" then
+    return launch
   end
+
+  local overrides = { console = "internalConsole" }
+  local path = launch.cwd or vim.api.nvim_buf_get_name(0)
+  if launch.args == nil and path ~= "" and vim.fs.relpath(batch_root, path) then
+    local ok, name = pcall(vim.fn.input, { prompt = "Batch name: ", cancelreturn = "" })
+    name = ok and vim.trim(name) or ""
+    overrides.args = name ~= "" and name or dap.ABORT
+  end
+
+  return vim.tbl_extend("force", launch, overrides)
 end
 
 vim.lsp.config("jdtls", config)

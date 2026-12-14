@@ -26,6 +26,7 @@ require("dbee").setup({})
 require("quicker").setup({})
 require("fidget").setup({ progress = { display = { render_limit = 1 }}})
 require('render-markdown').setup({
+  render_modes = true,
   sign = { enabled = false },
   heading = { 
     position = 'inline',

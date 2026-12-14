@@ -34,7 +34,7 @@ Map("v", "<A-k>", ":m .-2<CR>==", opts)
 Map("i", "<A-k>", "<Esc>:m .-2<CR>==gi", opts)
 
 -- Press jk fast to exit insert mode
-Map("i", "jk", "<ESC>", opts)
+Map("i", "<S-j><S-k>", "<ESC>", opts)
 
 -- from luke
 Map("v", "p", '"_dP', opts)
@@ -53,7 +53,7 @@ Map("n", "<leader>cc", ":cclose<CR>", opts)
 
 -- Terminal
 Map("t", "<S-j><S-k>", "<C-\\><C-N>")
-Map("n", "<leader>tt", "<cmd>terminal<cr><cmd>startinsert<cr>")
+Map("n", "<leader>tt", "<cmd>terminal<CR><cmd>startinsert<CR>", opts)
 
 Map("n", 'gd', '<C-]>', opts)
 Map('n', ']d', function() vim.diagnostic.jump({ count = 1, float = true }) end)

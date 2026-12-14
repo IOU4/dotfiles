@@ -137,7 +137,7 @@ bindsym XF86MonBrightnessDown exec brightnessctl set 3%-
 bindsym $mod+Shift+l exec swaylock
 bindsym $mod+c exec $browser
 bindsym $mod+Return exec $term
-bindsym $mod+Shift+Return exec $menu
+bindsym Mod1+space exec $menu
 bindsym $mod+e exec $explorer
 bindsym $mod+m exec ~/.config/sway/emoji-picker.sh
 bindsym $mod+Shift+s exec grim -g "$(slurp)" - | tee ~/pictures/"screenshot_$(date +%Y-%m-%d_%H:%M:%S).png" | wl-copy --type image/png
